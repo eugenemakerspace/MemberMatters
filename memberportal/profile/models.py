@@ -646,10 +646,6 @@ class Profile(ExportModelOperationsMixin("profile"), models.Model):
             ):
                 required_steps.append("induction")
 
-        # check if they have an RFID card assigned
-        if not self.rfid:
-            required_steps.append("accessCard")
-
         if len(required_steps):
             return {"success": False, "requiredSteps": required_steps}
 
